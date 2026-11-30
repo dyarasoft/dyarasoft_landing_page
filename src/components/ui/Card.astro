@@ -1,0 +1,106 @@
+---
+interface Props {
+    title?: string;
+}
+const { title } = Astro.props;
+---
+
+<div class="card">
+    {/* Render kotak ikon HANYA JIKA slot 'icon' diisi */}
+    {
+        Astro.slots.has("icon") && (
+            <div class="icon-box">
+                <slot name="icon" />
+            </div>
+        )
+    }
+
+    {title && <h3>{title}</h3>}
+
+    <slot />
+</div>
+
+<style>
+    .card {
+        background: var(--bg-card);
+        border: 1px solid var(--border-color);
+        padding: 2.5rem;
+        border-radius: 8px;
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+
+        /* PENGATURAN FLEXBOX BARU */
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        box-sizing: border-box;
+
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 4px;
+        background: linear-gradient(
+            90deg,
+            var(--dyara-cyan),
+            var(--dyara-purple)
+        );
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.4s ease;
+    }
+
+    .card:hover::before {
+        transform: scaleX(1);
+    }
+
+    .card:hover {
+        transform: translateY(-8px);
+        border-color: transparent;
+        box-shadow: 0 20px 40px -10px rgba(29, 161, 196, 0.15);
+    }
+
+    .icon-box {
+        width: 50px;
+        height: 50px;
+        border-radius: 12px;
+        background: rgba(29, 161, 196, 0.1);
+        color: var(--dyara-cyan);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 1.5rem;
+        transition: all 0.3s ease;
+        align-self: flex-start; /* Memastikan ikon tetap di kiri */
+    }
+
+    .card:hover .icon-box {
+        background: var(--dyara-cyan);
+        color: #fff;
+        transform: scale(1.1) rotate(5deg);
+    }
+
+    .card h3 {
+        margin-top: 0;
+        font-size: 1.35rem;
+        margin-bottom: 1rem;
+        color: var(--text-heading);
+        transition: color 0.3s ease;
+    }
+
+    .card:hover h3 {
+        color: var(--dyara-cyan);
+    }
+
+    /* Mendorong tombol ke bagian paling bawah kartu */
+    .card :global(.btn) {
+        margin-top: auto !important;
+        width: 100%;
+    }
+</style>

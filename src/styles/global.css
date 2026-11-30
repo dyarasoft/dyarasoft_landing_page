@@ -1,0 +1,198 @@
+/* =========================================
+   VARIABEL WARNA & PENGATURAN DASAR
+   ========================================= */
+:root {
+  --bg-main: #ffffff;
+  --bg-alt: #f8fafc;
+  --bg-card: #ffffff;
+  --text-heading: #1e293b;
+  --text-main: #475569;
+  --dyara-cyan: #1da1c4;
+  --dyara-purple: #7466ad;
+  --border-color: #e2e8f0;
+}
+
+html { 
+  scroll-behavior: smooth; 
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* =========================================
+   TATA LETAK & GRID
+   ========================================= */
+section { 
+  padding: 7rem 2rem 5rem; 
+}
+
+.section-inner { 
+  max-width: 1100px; 
+  margin: auto; 
+  position: relative; 
+  z-index: 2; 
+}
+
+.section-header { 
+  text-align: center; 
+  margin-bottom: 3.5rem; 
+}
+
+.grid-layout {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+}
+
+.bg-white { background-color: var(--bg-main); }
+.bg-gray { background-color: var(--bg-alt); }
+
+/* =========================================
+   TYPOGRAPHY
+   ========================================= */
+h1, h2, h3, h4 { 
+  color: var(--text-heading); 
+  font-weight: 700; 
+}
+
+h1 { 
+  font-size: 4rem; 
+  line-height: 1.15; 
+  margin-bottom: 1.5rem; 
+  letter-spacing: -0.03em; 
+}
+
+h2 { 
+  font-size: 2.2rem; 
+  margin-bottom: 1rem; 
+  letter-spacing: -0.01em; 
+}
+
+p { 
+  font-size: 1.05rem; 
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, var(--dyara-cyan), var(--dyara-purple));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-inner { max-width: 900px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; }
+.hero-title { font-size: 4rem; line-height: 1.1; margin-bottom: 1.5rem; letter-spacing: -0.03em; }
+.hero-subtitle { font-size: 1.2rem; color: var(--text-main); margin-bottom: 3rem; max-width: 650px; line-height: 1.7; }
+.hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
+
+/* =========================================
+   EFEK ANIMASI & BACKGROUND MODERN
+   ========================================= */
+/* Pendaran Cahaya Lembut */
+.bg-glow { 
+  position: relative; 
+  overflow: hidden; 
+}
+
+.bg-glow::before,
+.bg-glow::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.bg-glow::before {
+  top: -20%; left: -10%; width: 50vw; height: 50vw;
+  background: radial-gradient(circle, rgba(29, 161, 196, 0.08) 0%, rgba(255, 255, 255, 0) 70%);
+}
+
+.bg-glow::after {
+  bottom: -10%; right: -10%; width: 40vw; height: 40vw;
+  background: radial-gradient(circle, rgba(116, 102, 173, 0.06) 0%, rgba(255, 255, 255, 0) 70%);
+}
+
+/* Animasi Muncul (Scroll Reveal) */
+.reveal { 
+  opacity: 0; 
+  transform: translateY(40px); 
+  transition: all 0.8s cubic-bezier(0.5, 0, 0, 1); 
+}
+
+.reveal.active { 
+  opacity: 1; 
+  transform: translateY(0); 
+}
+
+/* =========================================
+   LOGO MITRA (CLIENTS)
+   ========================================= */
+.marquee-wrapper {
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+  /* Memberikan efek memudar (fade) di ujung kiri dan kanan layar */
+  -webkit-mask-image: linear-gradient(to right, rgba(0,0,0,0) 0%, rgba(0,0,0,1) 15%, rgba(0,0,0,1) 85%, rgba(0,0,0,0) 100%);
+  mask-image: linear-gradient(to right, rgba(0,0,0,0) 0%, rgba(0,0,0,1) 15%, rgba(0,0,0,1) 85%, rgba(0,0,0,0) 100%);
+}
+
+.marquee-track {
+  display: flex;
+  align-items: center;
+  gap: 4rem; /* Jarak antar logo */
+  width: max-content; /* Biarkan wadah memanjang sesuai jumlah logo */
+  
+  /* Menjalankan animasi berjalan selama 20 detik secara linear tanpa henti */
+  animation: marqueeScroll 20s linear infinite;
+}
+
+/* Animasi akan berhenti (jeda) ketika logo disorot mouse */
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+.client-logo {
+  height: 45px;
+  width: auto;
+  object-fit: contain;
+  /* Mencegah logo mengecil (tergencet) oleh flexbox */
+  flex-shrink: 0; 
+  
+  /* Efek Hitam Putih */
+  filter: grayscale(100%) opacity(60%);
+  transition: all 0.4s ease;
+  cursor: pointer;
+}
+
+/* Saat mouse diarahkan, logo kembali berwarna penuh dan sedikit membesar */
+.client-logo:hover {
+  filter: grayscale(0%) opacity(100%);
+  transform: scale(1.1); 
+}
+
+/* Kunci Animasi (Keyframes) */
+@keyframes marqueeScroll {
+  0% { 
+    transform: translateX(0); 
+  }
+  100% { 
+    /* Menggeser tepat sejauh setengah dari total panjang track */
+    /* Karena datanya kita gandakan, efek berulangnya akan mulus sempurna */
+    transform: translateX(-50%); 
+  }
+}
+
+/* Responsif untuk layar Handphone */
+@media (max-width: 768px) {
+  .marquee-track {
+    gap: 2.5rem;
+  }
+  .client-logo {
+    height: 35px;
+  }
+}

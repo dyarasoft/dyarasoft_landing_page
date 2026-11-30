@@ -1,0 +1,55 @@
+---
+import { mainNav } from '../data/navigation';
+
+export interface NavLink {
+  href: string;
+  label: string;
+  highlight?: boolean;
+}
+
+export interface Props {
+  homeHref?: string;
+  logoText?: string;
+  links?: NavLink[];
+}
+
+const {
+  homeHref = "/#home",
+  logoText,
+  links = mainNav,
+} = Astro.props;
+---
+
+<header>
+  <div class="nav-container">
+    <div class="logo-container">
+      <a href={homeHref} class={logoText ? "logo-text" : undefined}>
+        {logoText ? logoText : <img src="/logo_header.png" alt="Dyarasoft Logo" />}
+      </a>
+    </div>
+    <nav>
+      {links.map((link) => (
+        <a href={link.href} class={link.highlight ? "nav-highlight" : undefined}>
+          {link.label}
+        </a>
+      ))}
+    </nav>
+  </div>
+</header>
+
+<style>
+  header {
+    position: fixed; top: 0; width: 100%;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    padding: 1rem 0; border-bottom: 1px solid var(--border-color);
+    z-index: 100; box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+  }
+  .nav-container { max-width: 1100px; margin: auto; padding: 0 2rem; display: flex; align-items: center; justify-content: space-between; }
+  .logo-container img { height: 40px; display: block; }
+  .logo-text { text-decoration: none; font-weight: 800; font-size: 1.5rem; color: var(--dyara-cyan); }
+  nav { display: flex; gap: 2rem; align-items: center; }
+  nav a { text-decoration: none; color: var(--text-heading); font-size: 0.95rem; font-weight: 500; transition: color 0.3s; }
+  nav a:hover { color: var(--dyara-cyan); }
+  nav a.nav-highlight { color: var(--dyara-purple); font-weight: 600; }
+</style>

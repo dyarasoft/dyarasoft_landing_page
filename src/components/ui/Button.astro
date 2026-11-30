@@ -1,0 +1,46 @@
+---
+interface Props {
+  href?: string;
+  isPrimary?: boolean;
+  size?: "md" | "lg";
+  style?: string;
+  class?: string;
+  type?: "button" | "submit" | "reset";
+}
+
+const { href, isPrimary = false, size = "md", style, class: className, type } = Astro.props;
+const classes = ["btn", isPrimary && "btn-primary", size === "lg" && "btn-lg", className].filter(Boolean).join(" ");
+---
+
+{
+  href ? (
+    <a href={href} class={classes} style={style}>
+      <slot />
+    </a>
+  ) : (
+    <button type={type || "button"} class={classes} style={style}>
+      <slot />
+    </button>
+  )
+}
+
+<style>
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 0.8rem 1.8rem; background-color: var(--bg-card);
+    color: var(--text-heading); font-size: 0.95rem; font-weight: 600;
+    text-decoration: none; border: 1px solid var(--border-color);
+    border-radius: 6px; transition: all 0.3s ease; cursor: pointer;
+    font-family: inherit; box-sizing: border-box;
+  }
+  .btn-lg { padding: 1rem 2rem; font-size: 1.05rem; }
+  .btn-primary {
+    background: var(--dyara-cyan); color: #ffffff; border: none;
+    box-shadow: 0 4px 10px rgba(29, 161, 196, 0.2);
+  }
+  .btn:hover { border-color: var(--dyara-cyan); color: var(--dyara-cyan); }
+  .btn-primary:hover {
+    background: var(--dyara-purple); color: #ffffff;
+    box-shadow: 0 6px 15px rgba(116, 102, 173, 0.3); transform: translateY(-2px);
+  }
+</style>

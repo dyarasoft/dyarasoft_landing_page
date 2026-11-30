@@ -1,0 +1,111 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Button from '../../components/ui/Button.astro';
+import Card from '../../components/ui/Card.astro';
+
+const monseeHeader = {
+  homeHref: "/monsee",
+  logoText: "Monsee.",
+  links: [
+    { href: "/monsee", label: "Beranda" },
+    { href: "#fitur", label: "Fitur" },
+    { href: "/", label: "← Web Utama", highlight: true },
+  ],
+};
+
+const features = [
+  {
+    title: "Pencatatan Arus Kas",
+    description: "Catat pemasukan dan pengeluaran harian Anda secara real-time. Kategori transaksi dapat disesuaikan tanpa batas (kustomisasi tak terbatas).",
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>`,
+  },
+  {
+    title: "Smart Budgeting",
+    description: "Alokasikan dana dengan mudah menggunakan batas anggaran bulanan. Monsee akan mengirimkan notifikasi otomatis saat pengeluaran mendekati limit.",
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"></path><path d="M22 12A10 10 0 0 0 12 2v10z"></path></svg>`,
+  },
+  {
+    title: "Laporan Super Lengkap",
+    description: "Visualisasi data finansial melalui grafik interaktif. Ekspor data ke PDF atau Excel dengan satu klik untuk keperluan audit atau evaluasi bisnis.",
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>`,
+  },
+  {
+    title: "Keamanan Tingkat Bank",
+    description: "Data keuangan Anda dienkripsi penuh (End-to-End Encryption) dan disimpan di server cloud dengan standar keamanan tertinggi.",
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>`,
+  },
+  {
+    title: "Multi Akun & Dompet",
+    description: "Kelola saldo dari berbagai sumber seperti rekening bank, e-wallet, dan uang tunai secara bersamaan dalam satu dashboard terpusat.",
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>`,
+  },
+  {
+    title: "Akses Lintas Perangkat",
+    description: "Aplikasi berbasis cloud murni. Data Anda selalu tersinkronisasi otomatis, baik saat diakses dari Smartphone, Tablet, maupun Laptop.",
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>`,
+  },
+];
+---
+
+<BaseLayout title="Monsee by Dyarasoft - Aplikasi Pencatat Keuangan & Budgeting" headerProps={monseeHeader}>
+  <section id="hero-monsee" class="bg-glow hero-monsee">
+    <div class="section-inner reveal hero-inner">
+      <div class="product-badge">Produk Unggulan Dyarasoft</div>
+      <h1 class="hero-title">
+        Kendalikan Arus Kas Anda dengan <br />
+        <span class="text-gradient">Monsee</span>
+      </h1>
+      <p class="hero-subtitle">
+        Aplikasi cerdas untuk mencatat setiap transaksi, merencanakan budgeting yang presisi, dan menganalisis kesehatan keuangan Anda melalui laporan super lengkap dan interaktif.
+      </p>
+      <div class="hero-actions">
+        <Button href="#demo" isPrimary={true} size="lg">Coba Gratis 14 Hari</Button>
+        <Button href="#fitur" size="lg">Pelajari Fitur</Button>
+      </div>
+    </div>
+  </section>
+
+  <section id="fitur" class="bg-gray">
+    <div class="section-inner reveal">
+      <div class="section-header">
+        <h2>Fitur Super Lengkap</h2>
+        <p>Monsee dirancang dengan antarmuka modern untuk memastikan manajemen keuangan Anda berjalan rapi tanpa kerumitan teknis.</p>
+      </div>
+      <div class="grid-layout">
+        {features.map((item) => (
+          <Card title={item.title}>
+            <Fragment slot="icon" set:html={item.icon} />
+            <p>{item.description}</p>
+          </Card>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-white">
+    <div class="section-inner reveal cta-box">
+      <h2 style="margin-bottom: 1rem;">Siap Merapikan Keuangan Anda?</h2>
+      <p style="margin-bottom: 2rem; font-size: 1.1rem;">Bergabunglah dengan ratusan pengguna lain yang telah menggunakan Monsee untuk transformasi finansial mereka.</p>
+      <Button href="/#contact" isPrimary={true} size="lg">Jadwalkan Demo Aplikasi</Button>
+    </div>
+  </section>
+
+  <style>
+    .hero-monsee {
+      min-height: 90vh; display: flex; flex-direction: column;
+      justify-content: center; align-items: center; text-align: center;
+      padding: 0 2rem; box-sizing: border-box; margin-top: 4rem;
+    }
+    .product-badge {
+      background: rgba(29, 161, 196, 0.1); color: var(--dyara-cyan);
+      padding: 0.5rem 1rem; border-radius: 50px; font-weight: 600;
+      font-size: 0.9rem; margin-bottom: 1.5rem; border: 1px solid rgba(29, 161, 196, 0.2);
+    }
+    .hero-subtitle { max-width: 700px; }
+    .cta-box {
+      text-align: center; max-width: 800px; margin: 0 auto; padding: 4rem 2rem;
+      background: var(--bg-card); border: 1px solid var(--border-color);
+      border-radius: 16px; box-shadow: 0 10px 40px -10px rgba(29, 161, 196, 0.1);
+    }
+  </style>
+</BaseLayout>

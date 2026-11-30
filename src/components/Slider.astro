@@ -1,0 +1,77 @@
+<div class="slider-container">
+  <div class="slider-track">
+    <slot />
+  </div>
+  <div class="slider-controls">
+    <button class="slider-btn prev-btn" aria-label="Sebelumnya" disabled>
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+    </button>
+    <button class="slider-btn next-btn" aria-label="Selanjutnya">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+    </button>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll('.slider-container').forEach((container) => {
+    const track = container.querySelector<HTMLElement>('.slider-track');
+    const prevBtn = container.querySelector<HTMLButtonElement>('.prev-btn');
+    const nextBtn = container.querySelector<HTMLButtonElement>('.next-btn');
+    if (!track || !prevBtn || !nextBtn) return;
+
+    const updateButtons = () => {
+      prevBtn.disabled = track.scrollLeft <= 1;
+      nextBtn.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 1;
+    };
+
+    const slide = (dir: number) => {
+      const first = track.firstElementChild as HTMLElement | null;
+      const step = first ? first.offsetWidth + 32 : track.clientWidth;
+      track.scrollBy({ left: dir * step, behavior: 'smooth' });
+    };
+
+    prevBtn.addEventListener('click', () => slide(-1));
+    nextBtn.addEventListener('click', () => slide(1));
+    track.addEventListener('scroll', updateButtons, { passive: true });
+    window.addEventListener('resize', updateButtons, { passive: true });
+    updateButtons();
+  });
+</script>
+
+<style>
+  .slider-container { width: 100%; padding: 1rem 0; }
+
+  .slider-track {
+    display: flex;
+    gap: 2rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    padding: 1.5rem 0 2rem;
+    margin: -1.5rem 0 -2rem;
+  }
+  .slider-track::-webkit-scrollbar { display: none; }
+
+  .slider-track > :global(*) {
+    flex: 0 0 calc((100% - 4rem) / 3);
+    min-width: 0;
+    scroll-snap-align: start;
+  }
+
+  @media (max-width: 992px) {
+    .slider-track > :global(*) { flex: 0 0 calc((100% - 2rem) / 2); }
+  }
+  @media (max-width: 768px) {
+    .slider-track > :global(*) { flex: 0 0 100%; }
+  }
+
+  .slider-controls { display: flex; justify-content: center; gap: 1.5rem; margin-top: 3rem; }
+  .slider-btn {
+    width: 50px; height: 50px; border-radius: 50%;
+    background: var(--bg-card); border: 1px solid var(--border-color); color: var(--dyara-cyan);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; transition: all 0.3s ease; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+  }
+  .slider-btn:hover { background: var(--dyara-cyan); color: #fff; border-color: var(--dyara-cyan); transform: translateY(-3px); }
+  .slider-btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; background: var(--bg-main); color: var(--border-color); box-shadow: none; }
+</style>

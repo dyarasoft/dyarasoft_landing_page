@@ -1,0 +1,258 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '../components/ui/Button.astro';
+import Card from '../components/ui/Card.astro';
+import Slider from '../components/Slider.astro';
+import { products } from '../data/products';
+import { portfolios } from '../data/portfolios';
+import { partners } from '../data/partners';
+import { testimonials } from '../data/testimonials';
+
+const services = [
+  {
+    title: "IT Consulting",
+    description: "Perencanaan strategi IT komprehensif untuk mendorong efisiensi dan mempercepat target pertumbuhan bisnis Anda.",
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg>`,
+  },
+  {
+    title: "Software Development",
+    description: "Pengembangan perangkat lunak Web dan Mobile yang andal, aman, dan dirancang khusus untuk menyesuaikan skala kebutuhan Anda.",
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>`,
+  },
+  {
+    title: "Business Automation",
+    description: "Otomatisasi alur kerja operasional untuk meminimalkan redundansi, mencegah kesalahan manual, dan meningkatkan produktivitas.",
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>`,
+  },
+  {
+    title: "Cloud & Infrastructure",
+    description: "Migrasi, pengelolaan, dan optimasi arsitektur cloud modern untuk memastikan ketersediaan dan keamanan sistem 24/7.",
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"></path></svg>`,
+  },
+  {
+    title: "AI Solutions",
+    description: "Implementasi kecerdasan buatan (AI) untuk analitik data presisi dan pengambilan keputusan otomatis tingkat lanjut.",
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2" ry="2"></rect><rect x="9" y="9" width="6" height="6"></rect><line x1="9" y1="1" x2="9" y2="4"></line><line x1="15" y1="1" x2="15" y2="4"></line><line x1="9" y1="20" x2="9" y2="23"></line><line x1="15" y1="20" x2="15" y2="23"></line><line x1="20" y1="9" x2="23" y2="9"></line><line x1="20" y1="14" x2="23" y2="14"></line><line x1="1" y1="9" x2="4" y2="9"></line><line x1="1" y1="14" x2="4" y2="14"></line></svg>`,
+  },
+  {
+    title: "Maintenance & Support",
+    description: "Pemeliharaan sistem proaktif dan dukungan teknis responsif untuk menjamin kelancaran aktivitas IT perusahaan.",
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="4"></circle><line x1="4.93" y1="4.93" x2="9.17" y2="9.17"></line><line x1="14.83" y1="14.83" x2="19.07" y2="19.07"></line><line x1="14.83" y1="9.17" x2="19.07" y2="4.93"></line><line x1="4.93" y1="19.07" x2="9.17" y2="14.83"></line></svg>`,
+  },
+];
+
+const stats = [
+  { target: 12, label: "Produk" },
+  { target: 45, label: "Proyek" },
+  { target: 30, label: "Mitra" },
+];
+
+const showcaseSections = [
+  {
+    id: "produk",
+    bg: "bg-white bg-glow",
+    title: "Produk Kami",
+    description: "Beragam aplikasi dan perangkat lunak siap pakai yang dirancang untuk mempermudah produktivitas personal maupun skala bisnis.",
+    items: products,
+  },
+  {
+    id: "portofolio",
+    bg: "bg-gray",
+    title: "Proyek Mitra",
+    description: "Jelajahi rekam jejak pengembangan sistem kustom yang kami bangun secara khusus untuk mendukung kesuksesan operasional mitra bisnis kami.",
+    items: portfolios,
+  },
+];
+---
+
+<BaseLayout title="Dyarasoft - IT Consultant & Software Development">
+  <section id="home" class="bg-glow hero-section">
+    <div class="section-inner reveal hero-inner">
+      <h1 class="hero-title">
+        Driving Innovation <br />
+        <span class="text-gradient">Delivering Solutions</span>
+      </h1>
+      <p class="hero-subtitle">
+        Dyarasoft menjadi mitra teknologi dalam merancang, membangun, dan mengembangkan sistem yang adaptif, skalabel, dan siap mendukung pertumbuhan bisnis.
+      </p>
+      <div class="hero-actions">
+        <Button href="#contact" isPrimary={true} size="lg">Mulai Konsultasi Gratis</Button>
+        <Button href="#produk" size="lg">Lihat Solusi Kami</Button>
+      </div>
+    </div>
+  </section>
+
+  <section id="service" class="bg-gray">
+    <div class="section-inner reveal">
+      <div class="section-header">
+        <h2>Dukungan Teknologi Strategis</h2>
+        <p>Solusi komprehensif untuk menjawab tantangan operasional dan teknis bisnis Anda.</p>
+      </div>
+      <div class="grid-layout">
+        {services.map((item) => (
+          <Card title={item.title}>
+            <Fragment slot="icon" set:html={item.icon} />
+            <p>{item.description}</p>
+          </Card>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="statistik" class="bg-blue-counter">
+    <div class="section-inner reveal">
+      <div class="stats-row" id="stats-counter-section">
+        {stats.map((stat) => (
+          <div class="stat-item">
+            <div class="stat-num"><span class="counter" data-target={stat.target}>0</span>+</div>
+            <div class="stat-text">{stat.label}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {showcaseSections.map((sec) => (
+    <section id={sec.id} class={sec.bg}>
+      <div class="section-inner reveal">
+        <div class="section-header">
+          <h2>{sec.title}</h2>
+          <p>{sec.description}</p>
+        </div>
+        <Slider>
+          {sec.items.map((item) => (
+            <Card title={item.title}>
+              <Fragment slot="icon" set:html={item.icon} />
+              <p>{item.description}</p>
+              <Button href={item.link}>{item.btnText}</Button>
+            </Card>
+          ))}
+        </Slider>
+      </div>
+    </section>
+  ))}
+
+  <div class="bg-white">
+    <section id="client" class="section-inner reveal" style="padding-bottom: 2rem;">
+      <div class="section-header" style="margin-bottom: 2rem;">
+        <h2>Mitra Strategis Kami</h2>
+      </div>
+      <div class="marquee-wrapper">
+        <div class="marquee-track">
+          {Array(4).fill(partners).flat().map((partner) => (
+            <img src={partner.logo} alt={`Logo ${partner.name}`} class="client-logo" title={partner.name} />
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section-inner reveal" style="padding-top: 0;">
+      <Slider>
+        {testimonials.map((testimoni) => (
+          <Card>
+            <div class="quote-mark">"</div>
+            <p class="quote-text">{testimoni.quote}</p>
+            <div class="quote-author">
+              {testimoni.name} <br />
+              <span>{testimoni.position}</span>
+            </div>
+          </Card>
+        ))}
+      </Slider>
+    </section>
+  </div>
+
+  <section id="contact" class="bg-gray">
+    <div class="section-inner reveal">
+      <div class="section-header">
+        <h2>Mari Berkolaborasi</h2>
+        <p>Konsultasikan kebutuhan perangkat lunak Anda dan mari bangun solusi hebat bersama.</p>
+      </div>
+      <div class="contact-card">
+        <form class="contact-form">
+          <input type="text" placeholder="Nama lengkap" required />
+          <input type="email" placeholder="Email yang dapat kami hubungi" required />
+          <textarea placeholder="Gambarkan kebutuhan IT Anda..." required></textarea>
+          <Button type="submit" isPrimary={true} style="width: 100%;">Kirim Permintaan Konsultasi</Button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const counters = document.querySelectorAll<HTMLElement>('.counter');
+    const statsSection = document.getElementById('stats-counter-section');
+
+    if (statsSection && counters.length > 0) {
+      const runCounter = (counter: HTMLElement) => {
+        const target = parseInt(counter.dataset.target || '0', 10);
+        const start = performance.now();
+        const duration = 2000;
+
+        const step = (now: number) => {
+          const progress = Math.min((now - start) / duration, 1);
+          counter.innerText = Math.ceil(progress * target).toLocaleString('id-ID');
+          if (progress < 1) requestAnimationFrame(step);
+          else counter.innerText = target.toLocaleString('id-ID');
+        };
+        requestAnimationFrame(step);
+      };
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((e) => e.isIntersecting)) {
+            counters.forEach(runCounter);
+            observer.unobserve(statsSection);
+          }
+        },
+        { threshold: 0.5 }
+      );
+      observer.observe(statsSection);
+    }
+  </script>
+
+  <style>
+    .hero-section {
+      height: 100vh; display: flex; flex-direction: column;
+      justify-content: center; align-items: center; text-align: center;
+      padding: 0 2rem; box-sizing: border-box;
+    }
+    .hero-title { font-size: 4.5rem; }
+
+    .bg-blue-counter { background-color: var(--dyara-cyan); padding: 5rem 2rem; }
+    .stats-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 6rem; text-align: center; }
+    .stat-item { min-width: 150px; }
+    .stat-num { font-size: 4.5rem; font-weight: 800; color: #ffffff; line-height: 1; margin-bottom: 0.5rem; }
+    .stat-text { font-size: 1.15rem; font-weight: 600; color: rgba(255, 255, 255, 0.9); text-transform: uppercase; letter-spacing: 2px; }
+
+    .quote-mark { font-size: 3rem; color: var(--border-color); line-height: 0; margin-bottom: 2rem; }
+    .quote-text { font-style: italic; font-size: 1.05rem; margin-top: -1rem; }
+    .quote-author { font-weight: 600; color: var(--dyara-cyan); margin-top: auto; padding-top: 1.5rem; }
+    .quote-author span { font-size: 0.9rem; color: var(--text-main); font-weight: 400; }
+
+    .contact-card {
+      max-width: 650px; margin: auto; background: var(--bg-card);
+      padding: 3rem; border-radius: 8px; border: 1px solid var(--border-color);
+      box-shadow: 0 10px 30px -5px rgba(0,0,0,0.05); position: relative; z-index: 10;
+    }
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%; padding: 1rem; margin-bottom: 1.5rem;
+      border: 1px solid var(--border-color); border-radius: 6px;
+      font-family: inherit; font-size: 1rem; transition: all 0.3s;
+      box-sizing: border-box;
+    }
+    .contact-form textarea { min-height: 140px; }
+    .contact-form input:focus,
+    .contact-form textarea:focus {
+      outline: none;
+      border-color: var(--dyara-cyan);
+      box-shadow: 0 0 0 3px rgba(29, 161, 196, 0.1);
+    }
+
+    @media (max-width: 768px) {
+      .stats-row { gap: 3.5rem; flex-direction: column; }
+      .stat-num { font-size: 3.5rem; }
+    }
+  </style>
+</BaseLayout>

@@ -1,0 +1,24 @@
+<svg version="1.2" xmlns="http://www.w3.org/2000/svg" viewBox="0 48 117 117" width="117" height="117">
+	<defs>
+		<linearGradient id="g1" x2="1" gradientUnits="userSpaceOnUse" gradientTransform="matrix(94.868,-94.868,-94.87,-94.87,61.86,201.562)">
+			<stop offset="0" stop-color="#6256a1"/>
+			<stop offset=".502" stop-color="#1a85ac"/>
+			<stop offset="1" stop-color="#67c8cf"/>
+		</linearGradient>
+	</defs>
+	<style>
+		.s0 { fill: url(#g1) } 
+		.s1 { fill: #67c8cf } 
+	</style>
+	<g id="Layer 1">
+		<g id="&lt;Group&gt;">
+			<g id="&lt;Group&gt;">
+				<path id="&lt;Compound Path&gt;" class="s0" d="m106.96 58.5h-56.43c-16.94 0-29.99 13.01-29.99 29.97v29.08h27.37v27.37h29.08c16.96 0 29.97-13.05 29.97-29.99zm-82.44 97.96c8.58 0.01 15.54-6.95 15.54-15.54v-15.52h-15.52c-8.59 0-15.54 6.95-15.54 15.54v15.52zm78.19-53.17v11.74c0 14.56-11.16 25.65-25.72 25.65h-24.82v-23.13h25.25c10.19 0 19.85-5.26 25.29-14.26zm-54.79 10.01h-23.13v-24.83c0-14.56 11.08-25.72 25.65-25.72h11.73c-9 5.45-14.26 15.1-14.25 25.3z"/>
+				<g id="&lt;Group&gt;">
+					<path id="&lt;Path&gt;" class="s1" d="m9 156.46l31.06-31.06v15.52c0 8.59-6.96 15.55-15.54 15.54h-15.52z"/>
+					<path id="&lt;Compound Path&gt;" class="s1" d="m47.91 117.55v27.37h29.08c16.96 0 29.97-13.05 29.97-29.99v-56.43zm54.8-2.52c0 14.56-11.17 25.65-25.73 25.65h-24.82v-23.13h25.25c10.19 0 19.85-5.25 25.3-14.25z"/>
+				</g>
+			</g>
+		</g>
+	</g>
+</svg>
